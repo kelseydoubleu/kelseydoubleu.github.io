@@ -192,8 +192,11 @@
       });
       // pills: size each one to its own text once the font has loaded
       (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
-        ['studio', 'research', 'games + tools', 'drag me', 'hi :)'].forEach((t, i) => {
-          const d = document.createElement('div'); d.className = 'card note'; d.textContent = t; d.dataset.title = 'note ' + (0.4 + i / 10).toFixed(2);
+        const QUOTES = ['every made thing leaves a byproduct', 'the grid does not care', 'one season. zero residue.', 'death is not failure. it is the plan.', 'every insertion is a future removal', 'every card has a back', 'labour units do not earn points'];
+        const notes = ['studio', 'research', 'games + tools', 'drag me', 'hi :)'].map(t => [t, null]).concat(QUOTES.sort(() => Math.random() - .5).slice(0, coarse ? 2 : 4).map(t => [t, 'work/by-product.html']));
+        notes.forEach(([t, href], i) => {
+          const d = document.createElement(href ? 'a' : 'div'); d.className = 'card note' + (href ? ' q' : ''); d.textContent = t; d.dataset.title = href ? 'quote ' + (0.3 + i / 40).toFixed(2) : 'note ' + (0.4 + i / 10).toFixed(2);
+          if (href) { d.href = href; d.draggable = false; }
           d.style.visibility = 'hidden'; el.appendChild(d);
           const w = Math.ceil(d.scrollWidth) + 4, h = 32;
           d.style.visibility = '';

@@ -110,7 +110,13 @@ def build_project(p, i, seq):
     body = ''.join(f'<p>{E(t)}</p>' for t in p['body'])
     secs = []
     for title, paras, imgs in p.get('sections', []):
-        txt = ''.join(f'<p>{E(t)}</p>' for t in paras)
+        ps = [t for t in paras if isinstance(t, str)]
+        specs = [t for t in paras if not isinstance(t, str)]
+        txt = ''.join(f'<p>{E(t)}</p>' for t in ps)
+        if specs:
+            txt += '<div class="specs">' + ''.join(
+                f'<div class="spec"><span class="g g{g[0]}">{E(g)}</span><b>{E(n.lower())}</b><small>{E(sub.lower())} · {E(a.lower())}</small><p>{E(t[0].upper() + t[1:])}</p></div>'
+                for n, sub, t, a, g in specs) + '</div>'
         figs = ''.join(figure(n, k=k) for k, n in enumerate(imgs))
         head = f'<h2 class="label">{E(title.lower())}</h2>' if title else ''
         secs.append(f'<section class="chapter">{"<div class=txt>" + head + txt + "</div>" if (head or txt) else ""}<div class="figs">{figs}</div></section>')

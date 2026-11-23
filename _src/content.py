@@ -86,16 +86,38 @@ PROJECTS = [
             "The most urgent task we have as designers is to learn how to follow a thing from origin to consequence, and ask whether its maker planned for the aftereffects. Most have not. BY/PRODUCT asks what it would look like if they had.",
         ],
         "sections": [
-            ("The H100", [
-                "The H100 is the most deliberate object ever made. Its transistors are measured in nanometers. Nothing that comes out of it was designed at all. The supply chain ends where consequences begin (silicosis, leukemia clusters, drained aquifers, engineered obsolescence), distributed across everyone who never signed the transaction.",
-                "When severity is plotted against scale, the data resolves into a predictable curve. All except the outliers: men whose personal accumulation exceeds the GDP of most nations, built on labor priced at the margin.",
-            ], ["bp-curve", "bp-chain"]),
-            ("Offset Island", [
-                "To build anything, you deplete a natural resource. Every beam requires a tree that once stood. Every foundation generates waste that must go somewhere. The island is finite, and the players must constantly cope with that.",
-            ], ["bp-island", "bp-island-3d"]),
-            ("Constitutions", [
-                "What a system does with its waste, its labor and its death is its constitution. The wasp nest, the Ise Shrine, the coral reef. One dissolves on schedule. One rebuilds every twenty years. One leaves its dead as foundation.",
+            ("Ch. 1: It's the microchip's world", [
+                "In 1967, Richard Brautigan handed out a poem on the streets of San Francisco called \u201cAll Watched Over By Machines of Loving Grace.\u201d A year later, Stewart Brand opened the Whole Earth Catalog with \u201cWe are all gods, and might as well get used to it.\u201d Silicon Valley was rooted in techno-liberation and self-sufficiency. Decades later, Google quietly dropped \u201cDon't Be Evil\u201d and OpenAI turned from a nonprofit into a company. The pattern repeats: the underdog arrives with liberation rhetoric, is captured by capital, and becomes the thing it opposed.",
+                "All of it runs on the NVIDIA H100. The chip went from counterculture invention to the new oil. Its supply chain starts with cobalt, silicon and gallium pulled from places like the DRC and China, moves through purification plants, ingot pullers and wafer slicers, and peaks inside a single EUV lithography machine: about $380M, 180 tons, sold only by ASML, months to install.",
+            ], ["bp-chain"]),
+            ("Where consequences begin", [
+                "The supply chain ends where consequences begin. The chip requires human bodies at every stage and removes them from the accounting at every stage. Its quartz causes silicosis. Its cobalt is mined by tens of thousands of children. Its clean rooms produce leukemia clusters denied for decades. Its fabs drain aquifers that took millennia to fill. Its obsolescence is engineered.",
+                "Plotted as severity against scale, the cases resolve into a predictable curve, except for a few outliers in the corner: individual net worths larger than the GDP of most nations, built on labor priced at the margin.",
+                "The H100 is among the most deliberate objects ever made. And yet nothing that comes out of it was designed at all. We are promised machines of loving grace, yet the machine does not know how to die like one.",
+            ], ["bp-curve"]),
+            ("Ch. 2: What type of game do we buy into?", [
+                "Nine games, each one a world with rules, arranged on two axes: how tightly a system optimizes, and how it handles what it cannot use (self-regulated, accumulated, or externalized onto others). These are not categories of judgment but of reading. The wasp nest and the microchip both optimize; one plans for its death, one does not.",
+                ("Yields & Defects", "the H100", "first to market wins, everything else is someone else's problem.", "Obsolescence", "F"),
+                ("Gridlock", "the Manhattan grid", "a real estate game with no end and no winner. The grid does not care.", "Palimpsest", "C"),
+                ("Mandate", "Chang'an", "draw an edict, place the tile, obey. An optimization that outlasted everything it was optimized for.", "Ossification", "D"),
+                ("Settlers of the Season", "the paper wasp nest", "gather from what's near you, build together, give it all back. Your score is your closure rate.", "Metabolism", "A"),
+                ("Agronica", "Branzi's weak metropolis", "every piece is double-sided, one side built, one side removed. Every insertion is a future removal.", "Impermanence", "A"),
+                ("Bleach", "the coral reef", "a stacking game built out of your accumulated dead, until the bottom layer turns white.", "Fossil", "B"),
+                ("Silver Lining", "the cloud", "every card has a back, and nothing in the rules asks you to flip it.", "Dissipation", "F"),
+                ("Sengu", "the Ise Shrine", "learn the shrine, build it, dismantle it, teach it, repeat. The only human institution of the nine that planned for its own ending.", "Renewal", "A+"),
+                ("Good Hope", "an 18th-century Jamaican sugar estate", "labour units do not earn points. This is historically accurate.", "Plantation", "F"),
             ], ["bp-constitution", "bp-book"]),
+            ("Interlude: What does a wasp nest believe in?", [
+                "The nest is built from what is already there: chewed wood pulp, saliva, the body's own output. No imported material, no supply chain, no waste that isn't reabsorbed. When the season ends, it is not demolished or exported. It weathers, fragments and returns. It optimized for the colony, not the quarter, and its ending was designed in from the start.",
+            ], []),
+            ("Offset Island", [
+                "Offset Island is a simulation in which the byproduct is the primary subject: the waste, the labor, the CO\u2082, the material pulled from a finite island that cannot replace what it gives.",
+                "You inherit a small island. Every brick requires clay. Every beam requires a tree that once stood. The game tracks person-hours, tons of CO\u2082, cubic feet of waste and transport distance. Each finished structure receives a Retroactive Constitution that reads its burden back to you, and nothing can be built without a death plan.",
+            ], ["bp-island", "bp-island-3d"]),
+            ("Before we teach our machines", [
+                "This thesis does not argue whether AI should design our buildings; that question is already closing. Our responsibility is to identify the good buildings and teach them to the machine. But first we need a way to tell the difference.",
+                "To train a machine is to decide which values become immortal. Before AI learns from our buildings, we must learn to recognize which ones are worth remembering.",
+            ], []),
         ],
         "links": [("Play Offset Island", "https://offsetisland.space"), ("Read the Constitution Reader", "https://kelseydoubleu.github.io/constitutionreader/")],
     },
