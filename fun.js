@@ -79,7 +79,7 @@
   if (!coarse) addEventListener('pointermove', e => {
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const t = el && el.closest(PICK);
-    if (t && t.closest('.bbox, .lb')) return;
+    if (t && t.closest('.bbox, .lb, .pdfo')) return;
     if (t !== target) { target = t; if (t) tagEl.textContent = labelFor(t); }
   }, { passive: true });
   function stepBox() {
@@ -103,6 +103,30 @@
     $$('figure img, .hero-img img').forEach(i => i.addEventListener('click', () => { li.src = i.src; lb.hidden = false; }));
     lb.addEventListener('click', () => lb.hidden = true);
     addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+  }
+
+  /* ---------------- pdf overlay ---------------- */
+  const po = $('#pdfo');
+  if (po) {
+    const fr = po.querySelector('iframe');
+    const open = () => {
+      if (!fr.src) fr.src = fr.dataset.src;
+      po.hidden = false; document.body.classList.add('pdf-open');
+      requestAnimationFrame(() => requestAnimationFrame(() => po.classList.add('on')));
+      setTimeout(() => { try { fr.focus(); } catch (e) {} }, 300);
+    };
+    const close = () => {
+      po.classList.remove('on'); document.body.classList.remove('pdf-open');
+      setTimeout(() => { if (!po.classList.contains('on')) po.hidden = true; }, 260);
+    };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (/(^|\/)book\/(index\.html)?$/.test(a.getAttribute('href'))) { e.preventDefault(); open(); }
+    });
+    po.addEventListener('click', e => { if (e.target === po || e.target.closest('.pdfo-x')) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !po.hidden) close(); });
+    addEventListener('message', e => { if (e.data === 'kw-close-pdf') close(); });
   }
 
   /* ---------------- home ---------------- */
@@ -166,10 +190,15 @@
         if (!it.cover) { d.classList.add('note', 'sq'); w = 200 * scale; h = 120 * scale; }
         add(d, Math.round(w), Math.round(h), {}, 250 + i * 160);
       });
-      ['studio', 'research', 'games + tools', 'drag me', 'hi :)'].forEach((t, i) => {
-        const d = document.createElement('div'); d.className = 'card note'; d.textContent = t; d.dataset.title = 'note ' + (0.4 + i / 10).toFixed(2);
-        const w = Math.max(90, t.length * 10 + 40) * scale;
-        add(d, Math.round(w), Math.round(34 * Math.max(scale, .8)), { chamfer: { radius: 16 } }, 400 + i * 450);
+      // pills: size each one to its own text once the font has loaded
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
+        ['studio', 'research', 'games + tools', 'drag me', 'hi :)'].forEach((t, i) => {
+          const d = document.createElement('div'); d.className = 'card note'; d.textContent = t; d.dataset.title = 'note ' + (0.4 + i / 10).toFixed(2);
+          d.style.visibility = 'hidden'; el.appendChild(d);
+          const w = Math.ceil(d.scrollWidth) + 4, h = 32;
+          d.style.visibility = '';
+          add(d, w, h, { chamfer: { radius: h / 2 } }, 400 + i * 450);
+        });
       });
       // drag + throw
       const m = Mouse.create(el);
@@ -196,9 +225,29 @@
         }
       });
       addEventListener('resize', () => { Wd = el.clientWidth; Hd = el.clientHeight; makeWalls(); });
+      // ambient life: gravity sways slowly, things hop now and then, and a wave rolls through every so often
+      const hop = (it, k) => {
+        if (mc.body === it.b) return;
+        const m = Math.sqrt(it.w * it.h) < 40 ? 1.4 : 1;
+        Body.setVelocity(it.b, { x: it.b.velocity.x + (Math.random() - .5) * 5 * k, y: -(3 + Math.random() * 6) * k * m });
+        Body.setAngularVelocity(it.b, it.b.angularVelocity + (Math.random() - .5) * .14 * k);
+      };
+      let nextHop = performance.now() + 2500, nextWave = performance.now() + 14000;
       let last = performance.now();
       pileStep = now => {
         if (!views.pile.classList.contains('on')) { last = now; return; }
+        const t = now / 1000;
+        engine.gravity.x = Math.sin(t * .23) * .07 + Math.sin(t * .61) * .03;
+        if (items.length && now > nextHop) {
+          const n = 1 + Math.floor(Math.random() * 3);
+          for (let j = 0; j < n; j++) hop(items[Math.floor(Math.random() * items.length)], 1);
+          nextHop = now + 1200 + Math.random() * 2600;
+        }
+        if (items.length && now > nextWave) {
+          const dir = Math.random() < .5 ? 1 : -1;
+          items.forEach(it => setTimeout(() => hop(it, .7), 40 + (dir > 0 ? it.b.position.x : Wd - it.b.position.x) * .9));
+          nextWave = now + 14000 + Math.random() * 10000;
+        }
         Engine.update(engine, Math.min(32, now - last)); last = now;
         for (const it of items) {
           const { x, y } = it.b.position;

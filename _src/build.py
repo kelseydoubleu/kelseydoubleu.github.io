@@ -35,7 +35,7 @@ def course(p):
 def page(title, body, depth=0, desc=None, cls=''):
     up = '../' * depth
     d = E(desc or SITE['tagline'])
-    nav = [('work', f'{up}index.html'), ('play', f'{up}index.html#play'), ('about', f'{up}about.html'), ('pdf', f'{up}book/')]
+    nav = [('work', f'{up}index.html'), ('about', f'{up}about.html'), ('pdf', f'{up}book/')]
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,10 +52,11 @@ def page(title, body, depth=0, desc=None, cls=''):
 </head>
 <body class="{cls}">
 <a class="logo" href="{up}index.html" aria-label="Home"><span data-scatter>kelsey wang</span></a>
-<nav class="tags" aria-label="Main">{''.join(f'<a href="{u}" style="--r:{r}deg">{n}</a>' for (n, u), r in zip(nav, [-4, 3, -2, 5]))}</nav>
+<nav class="tags" aria-label="Main">{''.join(f'<a href="{u}" style="--r:{r}deg">{n}</a>' for (n, u), r in zip(nav, [-4, 3, -2]))}</nav>
 {body}
 <footer><span>{E(SITE['name'].lower())} · new york</span><span>{' · '.join(f'<a href="{(up + u) if not u.startswith("http") else u}">{E(n.lower())}</a>' for n, u in SITE['links'])}</span></footer>
 <div class="lb" id="lb" hidden><img alt=""><button aria-label="Close">×</button></div>
+<div class="pdfo" id="pdfo" hidden><div class="pdfo-win"><iframe title="PDF portfolio" data-src="{up}book/"></iframe><button class="pdfo-x" aria-label="Close">×</button></div></div>
 <script src="{up}fun.js"></script>
 </body>
 </html>

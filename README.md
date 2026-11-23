@@ -1,4 +1,4 @@
-# kelseydoubleu.github.io/portfolio
+# kelseydoubleu.github.io
 
 Portfolio site for Kelsey Wang.
 

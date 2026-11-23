@@ -11,20 +11,39 @@ SITE = {
 }
 
 ABOUT = [
-    "Kelsey Wang is an architectural designer and creative technologist based in Brooklyn. She holds an M.Arch from Columbia GSAPP (2026) and a computer science background from Stanford.",
-    "She works in the Design Technology studio at Gensler New York, building data products and tools for design teams. She also holds a research appointment with Professor Amelyn Ng at Columbia, working on machine perception, object detection and drawing, and teaches at GSAPP.",
+    "Kelsey Wang is an architectural designer and creative technologist based in Brooklyn. She holds an M.Arch from Columbia GSAPP and a B.S. from Stanford.",
+    "She works in the Design Technology studio at Gensler New York, building data products and tools for design teams. She is an Adjunct Assistant Professor at Columbia GSAPP, where she helps teach the Design as Research advanced studio. Previously she was a research scholar with Professor Amelyn Ng, working on object detection and architectural drawing.",
     "Her work sits between architecture and software: playable simulations of how cities decide, websites that act as public instruments, and drawings that follow a thing from origin to consequence.",
 ]
 
 CV = [
     ("Education", [
-        ("2023-2026", "Master of Architecture, Columbia GSAPP"),
-        ("", "Computer Science, Stanford University"),
+        ("2026", "Master of Architecture, Columbia GSAPP"),
+        ("2023", "B.S. with Honors in Architectural Design, Minor in Computer Science, Stanford University"),
     ]),
-    ("Work", [
-        ("2026-", "Design Technology, Gensler New York"),
-        ("2026-", "Research appointment, Columbia GSAPP (with Amelyn Ng)"),
-        ("2026-", "Teaching Associate, Columbia GSAPP"),
+    ("Experience", [
+        ("2026-", "Adjunct Assistant Professor, Columbia GSAPP (Design as Research advanced studio)"),
+        ("2025-", "Design Technology, Gensler New York"),
+        ("2026", "Adjunct Associate Research Scholar, Columbia GSAPP (with Amelyn Ng)"),
+        ("2024", "Design Technology Intern, Hart Howerton"),
+        ("2024", "Research Assistant, Natural Materials Lab, Columbia GSAPP"),
+        ("2023", "Design Intern, Atelier Duccio Maria Gambi, Florence"),
+        ("2022-2023", "Design & Tech Consultant, create:space, Stanford"),
+        ("2020-2022", "Designer & Project Manager, Marriage Pact"),
+    ]),
+    ("Teaching + leadership", [
+        ("2024-2026", "Graduate Teaching Assistant, GSAPP Representation curriculum (ADR 1, ADR 2)"),
+        ("2021-2023", "Peer Mentor, IntroSems Plus Research Program, Stanford"),
+        ("2020-2022", "Editor-in-Chief, MINT Magazine, Stanford"),
+    ]),
+    ("Awards", [
+        ("2026", "Urban Futures Hackathon, Best Overall and Best Data Viz (CLIM-ALIGN)"),
+        ("2024", "ACADIA Ideation Lab, accepted proposal"),
+        ("2023", "Stanford Class of 2023 Award of Excellence"),
+        ("2022", "CS 147 Most Novel Product, Stanford HCI"),
+    ]),
+    ("Writing", [
+        ("2023", "\u201cA Proposed Framework of Manifesting 3D Forms from 2D Architectural AI Outputs,\u201d Engineering Honors Thesis, Stanford"),
     ]),
 ]
 
@@ -179,19 +198,9 @@ PROJECTS = [
         "meta": [("From", "Carbon Temples, ADV V")],
     },
     {
-        "slug": "offset-island", "section": "play", "external": "https://offsetisland.space",
-        "title": "OFFSET ISLAND", "summary": "Every beam requires a tree. The island is finite.", "cover": "bp-island",
-        "meta": [("From", "BY/PRODUCT, ADV VI")],
-    },
-    {
         "slug": "constitution-reader", "section": "play", "external": "https://kelseydoubleu.github.io/constitutionreader/",
         "title": "CONSTITUTION READER", "summary": "What a system does with its waste, labor and death.", "cover": "bp-constitution",
         "meta": [("From", "BY/PRODUCT, ADV VI")],
-    },
-    {
-        "slug": "bounding-box-tool", "section": "play", "external": "https://boundingboxarchitecture.site/",
-        "title": "BOUNDING BOX", "summary": "Run object detection on any architectural image, in your browser.", "cover": "bb-og",
-        "meta": [("From", "Research with Amelyn Ng")],
     },
 ]
 
