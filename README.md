@@ -8,4 +8,4 @@ Portfolio site for Kelsey Wang.
   It shows pre-rendered page images from `book/pages/`. **After replacing `book/portfoliofile.pdf`, run
   `python3 _src/build_book.py`** (needs poppler and Pillow) to regenerate them. If you forget, the viewer
   notices the PDF changed and draws the PDF directly instead, which is correct but slower.
-- `portfolio/` keeps the old link `kelseydoubleu.github.io/portfolio/` working as a viewer-only page. It still runs the previous single-file viewer and loads `book/portfoliofile.pdf`. To move it to the new viewer, copy `book/index.html` there and prefix `flipbook.css`, `flipbook.js` and `portfoliofile.pdf` with `../book/`.
+- `portfolio/` keeps the old link `kelseydoubleu.github.io/portfolio/` working as a viewer-only page. It is `book/index.html` with `flipbook.css`, `flipbook.js` and `portfoliofile.pdf` prefixed by `../book/`, so it always runs the same viewer as `book/`. If `book/index.html` changes, copy it again with those prefixes.
